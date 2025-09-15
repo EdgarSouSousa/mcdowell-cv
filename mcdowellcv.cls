@@ -170,6 +170,19 @@ Ligatures={TeX, NoCommon, NoDiscretionary}]{\mainfontface}
 
 \makeatother
 
+\makeatletter
+\newcommand\photo[1]{\def\@photo{#1}}
+\photo{}
+
+\newcommand\printphoto{
+  \ifx\@photo\@empty
+    % No photo provided
+  \else
+    \includegraphics[width=2.5cm,keepaspectratio]{\@photo}
+  \fi
+}
+\makeatother
+
 % Contacts
 \makeatletter
 
@@ -185,8 +198,8 @@ Ligatures={TeX, NoCommon, NoDiscretionary}]{\mainfontface}
 \makeatletter
 \newcommand\makeheader{
   \begin{center}
-    \begin{tabu} to 1\textwidth { X[l,m] X[2,c,m] X[r,m] }
-      \printaddress & \printname & \printcontacts \\
+    \begin{tabu} to \textwidth { X[0.7,l,m] X[1.6,c,m] X[1.7,r,m] }
+      \printphoto & \printname & \shortstack{\printaddress\\[0.2em]\printcontacts} \\
     \end{tabu}
   \end{center}
   \vspace*{\afterheaderspace}
